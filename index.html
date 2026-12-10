@@ -1,6 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f2ed">
+<meta name="theme-color" content="#1f2226">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ONE ROOF">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ONE ROOF – everything to build, under one roof</title>
 <meta name="claude:search" content="ONE ROOF is a mobile shop app for building materials like cement, sand, plaster, tools, plywood, wires and pipes, with a Materials tab and a Services tab. Customers add items to a cart, book masons, electricians and other workers by the day, rent equipment like concrete mixers, and request a free site visit, in English or Tamil. A store admin panel manages orders, bookings, products, services, customers and sales reports. It looks like a modern quick-commerce construction store in charcoal and brick terracotta.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap">
@@ -371,5 +378,5 @@ $('#nv').innerHTML=[['home','home','home'],['cat-0','shop','grid'],['orders','or
 const cb=$('#cb');cb.className='cbar'+(n&&!a&&h!='cart'?' on':'');cb.innerHTML=`<div><b>${n==1?t('item_in_cart'):t('items_in_cart',{n})}</b><span>${t('plus_delivery',{x:R(tot)})}</span></div><b class="go">${t('view_cart')}</b>`;
 if(n>LASTN&&LASTN>=0){const e=$('#nv em');if(e)e.classList.add('pop');cb.classList.add('pop')}LASTN=n;setTimeout(()=>cb.classList.remove('pop'),400);
 $('#av').innerHTML=U.name?esc(U.name[0].toUpperCase()):ic('user',20);$('#lgb').innerHTML=ic('globe',16,2)+t('lang_btn');$('#q').placeholder=t('search_ph');$('#q').setAttribute('aria-label',t('search_ph'))}
-$('#lg').innerHTML=LOGO;$('#is').innerHTML=ic('search',18);$('#app').addEventListener('scroll',spy,{passive:true});addEventListener('hashchange',()=>{if($('#md').classList.contains('show'))mc();ENT=1;go();$('#app').scrollTop=0});go();
+$('#lg').innerHTML=LOGO;$('#is').innerHTML=ic('search',18);$('#app').addEventListener('scroll',spy,{passive:true});try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/vercel\.app$|oneroof/.test(location.hostname))navigator.serviceWorker.register('/sw.js').catch(()=>{})}catch(e){}addEventListener('hashchange',()=>{if($('#md').classList.contains('show'))mc();ENT=1;go();$('#app').scrollTop=0});go();
 </script></body></html>
