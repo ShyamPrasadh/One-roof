@@ -76,11 +76,9 @@ function renderChrome(h,a,cp){
   cb.innerHTML=`<div><b>${n==1?t('item_in_cart'):t('items_in_cart',{n})}</b><span>${t('plus_delivery',{x:rupees(tot)})}</span></div><b class="go">${t('view_cart')}</b>`;
   if(n>ui.lastCartCount&&ui.lastCartCount>=0){
     const e=$('#nv em');
-    if(e)e.classList.add('pop');
-    cb.classList.add('pop')
+    if(e)e.classList.add('pop')
   }
   ui.lastCartCount=n;
-  setTimeout(()=>cb.classList.remove('pop'),400);
   $('#av').innerHTML=state.user.name?escapeHtml(state.user.name[0].toUpperCase()):icon('user',20);
   $('#lgb').innerHTML=icon('globe',16,2)+t('lang_btn');
   $('#q').placeholder=t('search_ph');

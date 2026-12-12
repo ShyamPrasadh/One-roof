@@ -264,8 +264,9 @@
 .stp {
   display: flex;
   align-items: center;
-  border: 1.5px solid var(--br);
+  border: 0;
   border-radius: 14px;
+  padding: 3px;
   color: var(--br);
   font-weight: 700;
   background: var(--brt);
@@ -273,23 +274,42 @@
 
 .stp button {
   border: 0;
+  outline: 0;
   background: none;
   width: 36px;
   height: 36px;
   padding: 0;
+  border-radius: 11px;
   color: inherit;
   display: grid;
   place-items: center;
   transition: transform .12s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* plus is a solid brand tile, minus stays soft: a filled look, no outlines */
+.stp button:last-child {
+  background: var(--br);
+  color: var(--onbr);
 }
 
 .stp button:active {
   transform: scale(.85);
 }
 
+.stp button:focus-visible {
+  background: color-mix(in srgb,var(--br) 20%,transparent);
+}
+
+.stp button:last-child:focus-visible {
+  background: var(--br);
+  filter: brightness(.88);
+}
+
 .stp b {
   min-width: 22px;
   text-align: center;
+  color: var(--ink);
 }
 
 .pc .stp {
