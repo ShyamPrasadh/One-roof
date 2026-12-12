@@ -1,0 +1,415 @@
+/* Admin panel: sidebar, tables, KPI tiles, forms. */
+
+.ad {
+  display: block;
+}
+
+.sd {
+  display: none;
+}
+
+.mt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.am {
+  padding: 0 16px 110px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  background: var(--sf);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+
+.tabs a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 9px 0;
+  color: var(--mut);
+  position: relative;
+}
+
+.tabs a.on {
+  color: var(--br);
+}
+
+.tabs em,
+.sd em {
+  font-style: normal;
+  background: var(--br);
+  color: var(--onbr);
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  line-height: 17px;
+  border-radius: 9px;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.tabs em {
+  position: absolute;
+  top: 4px;
+  left: 56%;
+}
+
+@media(min-width:900px) {
+  .ad {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+  }
+  .sd {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 22px 14px;
+    position: sticky;
+    top: 0;
+    height: calc(100vh - env(safe-area-inset-top,0px));
+    border-right: 1px solid var(--line);
+    background: var(--sf);
+  }
+  .sd nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sd nav a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 12px;
+    border-radius: 14px;
+    color: var(--mut);
+    font-weight: 600;
+  }
+  .sd nav a.on {
+    background: var(--brt);
+    color: var(--br);
+  }
+  .sd nav em {
+    margin-left: auto;
+  }
+  .sd .vs {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 11px 12px;
+    color: var(--mut);
+    font-weight: 600;
+  }
+  .tabs,
+  .mt {
+    display: none;
+  }
+  .am {
+    padding: 0 32px 60px;
+  }
+}
+
+.am .seg {
+  margin: 0 0 14px;
+  max-width: 420px;
+}
+
+.ph {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.ph h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.ph .b {
+  white-space: nowrap;
+}
+
+.ph p {
+  margin: 2px 0 0;
+}
+
+.kp {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media(min-width:700px) {
+  .kp {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+
+.k {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px;
+  transition: transform .15s;
+}
+
+a.k:active {
+  transform: scale(.97);
+}
+
+.big {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 2px 0 4px;
+}
+
+.dl {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--okt);
+  color: var(--ok);
+}
+
+.dl.dn {
+  background: var(--badt);
+  color: var(--bad);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 150px;
+  margin: 12px 0 8px;
+}
+
+.bar {
+  flex: 1;
+  border: 0;
+  padding: 0;
+  border-radius: 6px 6px 3px 3px;
+  background: var(--brt);
+  min-height: 4px;
+  transition: background .2s;
+}
+
+.bar.on {
+  background: var(--br);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border: 0;
+}
+
+.hb {
+  margin-bottom: 12px;
+}
+
+.hb:last-child {
+  margin: 0;
+}
+
+.hb>i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  margin: 6px 0 2px;
+}
+
+.hb>i u {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--br);
+}
+
+.oc {
+  padding: 0;
+  overflow: hidden;
+}
+
+.oh {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 14px 16px;
+}
+
+.oh>span:nth-child(even) {
+  text-align: right;
+}
+
+.od {
+  padding: 12px 16px 16px;
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  font-size: 14px;
+}
+
+.kv span {
+  color: var(--mut);
+}
+
+.pr2 {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pr2:last-child {
+  border: 0;
+}
+
+.pn {
+  display: grid;
+  min-width: 0;
+}
+
+.ctl {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+@media(min-width:700px) {
+  .pr2 {
+    grid-template-columns: 48px 1fr auto;
+  }
+  .ctl {
+    grid-column: auto;
+  }
+}
+
+.gh {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  color: var(--mut);
+}
+
+.ib {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  color: var(--mut);
+  padding: 0;
+}
+
+.ib.bad {
+  color: var(--bad);
+}
+
+.ib small {
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.sw {
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  border: 0;
+  background: var(--line);
+  position: relative;
+  padding: 0;
+  flex: none;
+  transition: background .2s;
+}
+
+.sw i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left .2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+
+.sw.on {
+  background: var(--ok);
+}
+
+.sw.on i {
+  left: 21px;
+}
+
+.err {
+  color: var(--bad);
+  font-size: 13px;
+  min-height: 18px;
+  margin: 10px 0 0;
+}
+
+.pad {
+  padding: 14px 0;
+}
+
+.ph2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

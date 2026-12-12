@@ -1,0 +1,92 @@
+/* Second design pass for the category page and the WhatsApp button. */
+
+.cl {
+  grid-template-columns: 86px minmax(0,1fr);
+  gap: 0;
+}
+
+.cl nav {
+  background: var(--sf);
+  border-right: 1px solid var(--line);
+  padding: 4px 0 180px;
+  gap: 0;
+}
+
+.cl nav a {
+  width: 100%;
+  min-width: 0;
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  padding: 10px 4px 10px 1px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: background .2s,color .2s;
+}
+
+.cl nav a>div {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.cl nav a.on {
+  background: var(--brt);
+  box-shadow: none;
+  border-left-color: var(--br);
+  color: var(--ink);
+}
+
+.cl section {
+  padding-left: 12px;
+}
+
+.b.wa,
+a.b.wa {
+  background: #25d366;
+  border-color: #25d366;
+  color: #073b1c;
+}
+
+.pob .b.wa {
+  flex: none;
+  padding: 15px 14px;
+}
+
+#md .pbar a.b.wa {
+  white-space: nowrap;
+}
+
+.pob .b.wa span {
+  font-size: 14px;
+}
+
+.wa-ck {
+  background: #25d366!important;
+  color: #073b1c!important;
+}
+
+.wal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #128c4a;
+}
+
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme=light]) .wal {
+    color: #4fe08a;
+  }
+}
+
+:root[data-theme=dark] .wal {
+  color: #4fe08a;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .prog i.on u {
+    animation: none;
+  }
+}

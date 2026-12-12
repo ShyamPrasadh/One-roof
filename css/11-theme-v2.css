@@ -1,0 +1,108 @@
+/* Second design pass. Overrides the tokens above (same selectors, later in the cascade), so keep this file after 00-10. */
+
+:root {
+  --hd: #1f2226;
+  --hd2: #2e3237;
+  --hdm: #a8a39b;
+}
+
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --hd: #0b0d0f;
+    --hd2: #1d2125;
+  }
+}
+
+:root[data-theme="dark"] {
+  --hd: #0b0d0f;
+  --hd2: #1d2125;
+}
+
+body {
+  background: var(--hd);
+}
+
+body.adm {
+  background: var(--bg);
+}
+
+main {
+  background: var(--bg);
+}
+
+.sh {
+  background: var(--hd);
+  color: #f4f1ec;
+}
+
+.sh .wm b {
+  color: #fff;
+}
+
+.sh .wm svg {
+  color: #f08a6c;
+}
+
+.sh .lgb {
+  background: var(--hd2);
+  border-color: transparent;
+  color: #fff;
+}
+
+.sh .av2 {
+  background: #43302a;
+  color: #f6b39c;
+}
+
+.sh .sb {
+  background: var(--hd2);
+  border-color: transparent;
+  color: var(--hdm);
+}
+
+.sh .sb:focus-within {
+  border-color: #f08a6c;
+}
+
+.sh .sb input {
+  color: #fff;
+}
+
+.sh .sb input::placeholder {
+  color: var(--hdm);
+}
+
+.gw {
+  background-image: linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+  background-size: 22px 22px;
+}
+
+.gd {
+  background-image: linear-gradient(rgba(31,34,38,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,34,38,.06) 1px,transparent 1px);
+  background-size: 22px 22px;
+}
+
+.band {
+  background: var(--hd);
+  color: #fff;
+  border-radius: 0 0 30px 30px;
+  padding: 2px 0 20px;
+}
+
+.band .seg {
+  background: var(--hd2);
+  margin-top: 4px;
+}
+
+.band .seg a {
+  color: var(--hdm);
+}
+
+.band .seg a.on {
+  color: #1f2226;
+}
+
+.band .seg i {
+  background: #fff;
+  box-shadow: none;
+}

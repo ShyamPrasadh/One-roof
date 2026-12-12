@@ -1,0 +1,61 @@
+/* Animated segmented control (Materials | Services, Orders | Bookings). */
+
+.seg {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--s2);
+  border-radius: 16px;
+  padding: 4px;
+  margin: 6px 16px 0;
+}
+
+.seg a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--mut);
+  border-radius: 12px;
+  transition: color .25s;
+}
+
+.seg a.on {
+  color: var(--ink);
+}
+
+.seg a em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--br);
+  color: var(--onbr);
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 9px;
+  text-align: center;
+  padding: 0 5px;
+}
+
+.seg i {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  background: var(--sf);
+  border-radius: 12px;
+  box-shadow: var(--shd);
+  transition: transform .32s cubic-bezier(.2,.85,.25,1);
+}
+
+.seg.r i {
+  transform: translateX(100%);
+}

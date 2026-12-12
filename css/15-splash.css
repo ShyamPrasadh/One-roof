@@ -1,0 +1,402 @@
+/* Launch splash animation (markup and script are inline in index.html so it paints instantly). */
+
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(120% 90% at 50% 40%,#23262b 0 38%,#191c20 100%);
+  color: #fff;
+  transition: opacity .46s ease,transform .46s cubic-bezier(.4,0,.2,1);
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#splash.out {
+  opacity: 0;
+  transform: scale(1.07);
+  pointer-events: none;
+}
+
+#splash .bp {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 80% at 50% 45%,#24467f,#1a3360);
+  opacity: 0;
+  will-change: opacity;
+}
+
+#splash .bp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.085) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.085) 1px,transparent 1px);
+  background-size: 26px 26px;
+  background-position: center;
+  will-change: transform;
+}
+
+#splash .bp i {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: solid #9fc1ff;
+  opacity: .7;
+}
+
+#splash .bp .c1 {
+  top: calc(20px + env(safe-area-inset-top,0px));
+  left: 20px;
+  border-width: 2px 0 0 2px;
+}
+
+#splash .bp .c2 {
+  bottom: calc(20px + env(safe-area-inset-bottom,0px));
+  right: 20px;
+  border-width: 0 2px 2px 0;
+}
+
+#splash .glow {
+  position: absolute;
+  width: 52vmin;
+  height: 52vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(224,122,90,.42),rgba(224,122,90,.13) 40%,transparent 64%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity,transform;
+}
+
+#splash svg {
+  position: relative;
+  width: min(40vw,168px);
+  height: auto;
+  overflow: visible;
+}
+
+#splash .itm,
+#splash .brow,
+#splash .sk,
+#splash .solid,
+#splash .ink,
+#splash .lgl,
+#splash .ring {
+  will-change: transform,opacity;
+}
+
+#splash .ring {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 60px 66px;
+}
+
+#splash .brow,
+#splash .itm {
+  transform-box: fill-box;
+}
+
+#splash .wm2 {
+  position: relative;
+  text-align: center;
+  margin-top: -26px;
+  opacity: 0;
+  padding: 0 24px;
+  will-change: transform,opacity;
+}
+
+#splash .wm2 b {
+  display: block;
+  font: 800 30px/1 "Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  letter-spacing: .07em;
+}
+
+#splash .wm2 b i {
+  display: inline-block;
+  font-style: normal;
+  will-change: transform,opacity;
+}
+
+#splash .wm2 span {
+  display: block;
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: #c8c3bb;
+}
+
+#splash .spb {
+  position: absolute;
+  bottom: calc(58px + env(safe-area-inset-bottom,0px));
+  width: 78px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.15);
+  overflow: hidden;
+  opacity: 0;
+}
+
+#splash .spb i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: #e07a5a;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+}
+
+#splash .skip {
+  position: absolute;
+  bottom: calc(26px + env(safe-area-inset-bottom,0px));
+  font-size: 12px;
+  color: rgba(255,255,255,.4);
+  transition: opacity .45s ease;
+}
+
+@keyframes spFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spGone {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes spDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spFly {
+  from {
+    opacity: 0;
+    transform: translate(var(--fx),var(--fy)) rotate(var(--r,0deg)) scale(1.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spLay {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(.12);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spTuck {
+  to {
+    opacity: 0;
+    transform: translateY(3px) scale(.9);
+  }
+}
+
+@keyframes spUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spGlow {
+  from {
+    opacity: 0;
+    transform: scale(.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spRing {
+  from {
+    opacity: .5;
+    transform: scale(.52);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes spPop {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.055);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes spDrift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes spBar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes spWipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 -3% 0 0);
+    opacity: 1;
+  }
+}
+
+.full .bp {
+  animation: spFade .35s ease-out forwards,spGone .55s 1.62s cubic-bezier(.4,0,.25,1) forwards;
+}
+
+.full .bp::before {
+  animation: spDrift 2.2s linear forwards;
+}
+
+.full .sk {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: spDraw .46s .22s ease-out forwards,spGone .35s 1.55s linear forwards;
+}
+
+.full .dim {
+  opacity: 0;
+  animation: spFade .28s .55s forwards,spGone .28s 1.05s forwards;
+}
+
+.full .itm {
+  opacity: 0;
+  transform-origin: center;
+  animation: spFly .5s cubic-bezier(.26,1.2,.5,1) forwards,spTuck .3s cubic-bezier(.4,0,.6,1) forwards;
+  animation-delay: calc(.58s + var(--i)*.08s),var(--o);
+}
+
+.full .brow {
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: spLay .2s cubic-bezier(.3,1.25,.5,1) forwards;
+  animation-delay: calc(1.15s + var(--i)*.035s);
+}
+
+.full .solid {
+  opacity: 0;
+  animation: spFade .32s 1.66s linear forwards;
+}
+
+.full .lgl {
+  opacity: 0;
+  animation: spFade .32s 1.66s linear forwards;
+}
+
+.full .ink {
+  opacity: 0;
+  animation: spFade .66s 2.02s cubic-bezier(.4,0,.3,1) forwards;
+}
+
+.full .ring {
+  animation: spRing .85s 2.6s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+.full svg {
+  animation: spPop .52s 2.56s cubic-bezier(.3,1.4,.5,1) forwards;
+}
+
+.full .lg2 {
+  display: none;
+}
+
+.full .glow {
+  animation: spGlow .8s 2.5s cubic-bezier(.3,.8,.3,1) forwards;
+}
+
+.full .wm2 {
+  animation: spFade .01s 2.5s forwards;
+}
+
+.full .wm2 b i {
+  opacity: 0;
+  animation: spUp .42s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay: calc(2.52s + var(--n)*.04s);
+}
+
+.full .wm2 span {
+  animation: spWipe .6s 2.82s cubic-bezier(.3,.8,.2,1) forwards;
+}
+
+.full .spb {
+  animation: spFade .4s .45s forwards,spGone .45s 3.0s forwards;
+}
+
+.full .spb i {
+  animation: spBar 2.45s .5s cubic-bezier(.35,0,.2,1) forwards;
+}
+
+.full.ending .skip {
+  opacity: 0;
+}
+
+.short .bp,
+.short .hs,
+.rm .bp,
+.rm .hs,
+.short .skip,
+.rm .skip,
+.short .glow,
+.rm .glow,
+.short .spb,
+.rm .spb {
+  display: none;
+}
+
+.short .lg2 {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: spDraw .42s ease-out forwards;
+}
+
+.short .wm2 {
+  animation: spUp .35s .15s ease-out forwards;
+}
+
+.rm .wm2 {
+  opacity: 1;
+}
+
+.short .ring,
+.rm .ring {
+  display: none;
+}

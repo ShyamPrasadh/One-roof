@@ -1,0 +1,416 @@
+/* Promo cards, product cards and the category (catalogue) page. */
+
+.svt {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 16px 0;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--bg);
+  transition: transform .15s;
+}
+
+.promo:active {
+  transform: scale(.985);
+}
+
+.promo>div:nth-child(2) {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  line-height: 1.35;
+}
+
+.promo span {
+  font-size: 13px;
+  opacity: .75;
+}
+
+.pi2 {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--br);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.chs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 16px 14px;
+  scrollbar-width: none;
+}
+
+.chs::-webkit-scrollbar {
+  display: none;
+}
+
+.chs.in {
+  padding: 0;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.ch {
+  flex: none;
+  border: 1.5px solid var(--line);
+  background: var(--sf);
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  min-height: 40px;
+  transition: all .15s;
+}
+
+.ch.on {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.ch i {
+  font-style: normal;
+  opacity: .6;
+  margin-left: 4px;
+}
+
+.gr {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  padding: 0 16px;
+}
+
+@media(min-width:700px) {
+  .gr {
+    grid-template-columns: repeat(auto-fill,minmax(210px,1fr));
+  }
+}
+
+.pc {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: transform .15s,box-shadow .15s;
+}
+
+.pc:active {
+  transform: scale(.985);
+}
+
+.pk {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  outline-offset: -3px;
+}
+
+.im {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.im.ph {
+  background: #fff;
+}
+
+.im img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.bdg,
+.sz {
+  position: absolute;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--sf);
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.bdg {
+  top: 8px;
+  left: 8px;
+  color: var(--ok);
+}
+
+.im.ph .bdg,
+.im.ph .sz {
+  background: #f1efea;
+}
+
+.im.ph .bdg {
+  color: #2f7d5b;
+}
+
+.sz {
+  bottom: 8px;
+  left: 8px;
+  color: var(--mut);
+}
+
+.im.ph .sz {
+  color: #68635b;
+}
+
+.pb {
+  padding: 10px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.pb h3 {
+  margin: 0;
+  font: 600 13.5px/1.3 "Instrument Sans","Noto Sans Tamil",system-ui,sans-serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pb p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  padding-top: 2px;
+}
+
+.pp b {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.pp s {
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.bk {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--br);
+  background: var(--brt);
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-top: 2px;
+}
+
+.ctl2 {
+  padding: 10px 12px 12px;
+}
+
+.pl {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--br);
+  color: var(--onbr);
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  padding: 0;
+  transition: transform .12s;
+}
+
+.pl:active {
+  transform: scale(.95);
+}
+
+.stp {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--br);
+  border-radius: 14px;
+  color: var(--br);
+  font-weight: 700;
+  background: var(--brt);
+}
+
+.stp button {
+  border: 0;
+  background: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  transition: transform .12s;
+}
+
+.stp button:active {
+  transform: scale(.85);
+}
+
+.stp b {
+  min-width: 22px;
+  text-align: center;
+}
+
+.pc .stp {
+  width: 100%;
+  height: 42px;
+  justify-content: space-between;
+  border-radius: 12px;
+}
+
+.pc .stp button {
+  width: 50px;
+  height: 100%;
+}
+
+.stp.sm button {
+  width: 30px;
+  height: 32px;
+}
+
+.stp.big {
+  display: inline-flex;
+  height: 48px;
+}
+
+.stp.big button {
+  width: 50px;
+  height: 100%;
+}
+
+.stp.big b {
+  min-width: 40px;
+  font-size: 18px;
+}
+
+.oos {
+  text-align: center;
+  font-size: 13px;
+  color: var(--mut);
+  font-weight: 600;
+  padding: 11px 0;
+  background: var(--s2);
+  border-radius: 12px;
+  flex: 1;
+}
+
+.pop {
+  animation: pop .32s ease;
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.18);
+  }
+}
+
+.cl {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 8px;
+  height: 100%;
+}
+
+.cl nav,
+.cl section {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-top: 12px;
+  padding-bottom: 180px;
+}
+
+.cl nav::-webkit-scrollbar,
+.cl section::-webkit-scrollbar {
+  display: none;
+}
+
+.cl nav {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.cl nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 2px;
+  font-size: 10.5px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-align: center;
+  color: var(--mut);
+  border-radius: 16px;
+  transition: background .2s;
+}
+
+.cl nav a>div {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.cl nav a.on {
+  color: var(--ink);
+  background: var(--sf);
+  box-shadow: inset 0 0 0 1.5px var(--br);
+}
+
+.cl section {
+  min-width: 0;
+}
+
+.cl .gr,
+.cl .chs {
+  padding-left: 0;
+  padding-right: 16px;
+}
+
+.cl .gr {
+  grid-template-columns: repeat(2,1fr);
+}

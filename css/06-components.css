@@ -1,0 +1,297 @@
+/* Shared components: sort row, steppers, chips, order tracker and similar. */
+
+.sr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px 12px 0;
+}
+
+.sr h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.sr select {
+  width: auto;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.cd {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 0 16px 12px;
+}
+
+.cd.flat {
+  padding: 4px 14px;
+}
+
+.cd h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.am .cd {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.fr {
+  display: grid;
+  gap: 10px;
+}
+
+.fr label {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.th {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+}
+
+.th img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.av {
+  background: var(--brt);
+  color: var(--br);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.th.bg {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  font-size: 26px;
+}
+
+.ci {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ci:last-child {
+  border: 0;
+}
+
+.rt2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.fd {
+  margin: 0 16px 12px;
+  background: var(--brt);
+  color: var(--br);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.fd i {
+  display: block;
+  height: 6px;
+  background: color-mix(in srgb,var(--br) 20%,transparent);
+  border-radius: 3px;
+  margin-top: 8px;
+}
+
+.fd u {
+  display: block;
+  height: 100%;
+  background: var(--br);
+  border-radius: 3px;
+  transition: width .4s;
+}
+
+.fd.ok {
+  background: var(--okt);
+  color: var(--ok);
+}
+
+.bill {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px solid var(--line);
+  background: var(--sf);
+  color: var(--ink);
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 42px;
+  transition: transform .12s,opacity .15s;
+}
+
+.b:active {
+  transform: scale(.96);
+}
+
+.b.bp {
+  background: var(--br);
+  border-color: var(--br);
+  color: var(--onbr);
+}
+
+.b.bad {
+  color: var(--bad);
+}
+
+.b:disabled {
+  opacity: .5;
+  transform: none;
+}
+
+.pob {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  background: var(--sf);
+  border-top: 1px solid var(--line);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom,0px));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pob>div {
+  display: flex;
+  flex-direction: column;
+  font-size: 17px;
+}
+
+.pob .b {
+  flex: 1;
+  padding: 15px;
+  font-size: 16px;
+  border-radius: 16px;
+}
+
+.em {
+  text-align: center;
+  padding: 56px 24px;
+}
+
+.em svg {
+  color: var(--br);
+}
+
+.em h2 {
+  margin: 12px 0 6px;
+}
+
+.em p {
+  margin: 0 0 18px;
+}
+
+.fo {
+  text-align: center;
+  margin: 30px 0 10px;
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.pill {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.s0,
+.b0 {
+  background: var(--brt);
+  color: var(--br);
+}
+
+.s1,
+.s2,
+.b1 {
+  background: var(--inft);
+  color: var(--inf);
+}
+
+.s3,
+.b2 {
+  background: var(--okt);
+  color: var(--ok);
+}
+
+.s4,
+.b3 {
+  background: var(--badt);
+  color: var(--bad);
+}
+
+.bn {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.trk {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 4px;
+}
+
+.trk i {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.trk i.on {
+  background: var(--ok);
+}
