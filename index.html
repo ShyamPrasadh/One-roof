@@ -584,7 +584,7 @@ const PXH='http://www.w3.org/1999/xhtml',PSTEP=[.97,.94,.91,.88,.85,.82],PRG=doc
 function txtEls(r){const a=[];r.querySelectorAll('*').forEach(e=>{if(e.namespaceURI!=PXH)return;for(const n of e.childNodes)if(n.nodeType==3&&n.nodeValue.trim()){a.push(e);break}});return a}
 // number of rendered text lines (counts distinct line positions, so font metrics do not matter)
 function nl(e){const y=[];for(const n of e.childNodes){if(n.nodeType!=3||!n.nodeValue.trim())continue;PRG.selectNodeContents(n);for(const q of PRG.getClientRects()){if(q.width<1)continue;const m=q.top+q.height/2;if(!y.some(t=>Math.abs(t-m)<q.height*.5))y.push(m)}}return y.length}
-function pm(e){const c=getComputedStyle(e),d=c.display;if(d=='inline'||d=='none'||d=='contents')return null;const r=e.getBoundingClientRect();if(!r.width&&!r.height)return null;
+function bmet(e){const c=getComputedStyle(e),d=c.display;if(d=='inline'||d=='none'||d=='contents')return null;const r=e.getBoundingClientRect();if(!r.width&&!r.height)return null;
  return{h:r.height,n:nl(e),ov:c.overflowX!='visible'&&e.scrollWidth>e.clientWidth+1,vis:c.overflowY=='visible',fs:parseFloat(c.fontSize),bb:c.boxSizing=='border-box',pv:parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth),tx:e.textContent}}
 function parity(root,enHTML){
  if(LG!='ta'||!root||!root.parentNode)return;
@@ -596,16 +596,16 @@ function parity(root,enHTML){
  const A=txtEls(root),B=txtEls(m),P=[];
  // same markup in both languages, so pair by order; class lists may differ only by state classes (rv, in, on)
  for(let i=0;i<Math.min(A.length,B.length);i++){if(A[i].tagName!=B[i].tagName){if(A.length==B.length)continue;break}P.push([A[i],B[i]])}
- const en=P.map(p=>pm(p[1]));m.remove();ids.forEach(e=>{e.id=e.getAttribute('data-rid');e.removeAttribute('data-rid')});
+ const en=P.map(p=>bmet(p[1]));m.remove();ids.forEach(e=>{e.id=e.getAttribute('data-rid');e.removeAttribute('data-rid')});
  const mk=e=>e.setAttribute('data-par','1');
  // 1) Tamil that wraps onto more lines than the English (or gets cut off) is tightened a little
  const over=(x,i)=>x&&en[i]&&x.tx!=en[i].tx&&(x.n>en[i].n||(x.ov&&!en[i].ov));
- let ta=P.map(p=>pm(p[0])),todo=[];ta.forEach((x,i)=>{if(over(x,i))todo.push(i)});
+ let ta=P.map(p=>bmet(p[0])),todo=[];ta.forEach((x,i)=>{if(over(x,i))todo.push(i)});
  const base=todo.reduce((o,i)=>(o[i]=ta[i].fs,o),{});
- for(const k of PSTEP){if(!todo.length)break;todo.forEach(i=>{if(k<.9&&base[i]<18)return;mk(P[i][0]);P[i][0].style.fontSize=(base[i]*k).toFixed(2)+'px'});todo=todo.filter(i=>over(pm(P[i][0]),i))}
+ for(const k of PSTEP){if(!todo.length)break;todo.forEach(i=>{if(k<.9&&base[i]<18)return;mk(P[i][0]);P[i][0].style.fontSize=(base[i]*k).toFixed(2)+'px'});todo=todo.filter(i=>over(bmet(P[i][0]),i))}
  window.PMISS=todo.map(i=>P[i][0]);
  // 2) every text block takes exactly the English block's height
- ta=P.map(p=>pm(p[0]));
+ ta=P.map(p=>bmet(p[0]));
  ta.forEach((x,i)=>{const e=en[i];if(!x||!e||Math.abs(x.h-e.h)<.4)return;const v=(x.bb?e.h:e.h-x.pv).toFixed(1)+'px',st=P[i][0].style;mk(P[i][0]);if(x.vis)st.height=v;else if(x.h<e.h)st.minHeight=v});
 }
 let PW=innerWidth;
