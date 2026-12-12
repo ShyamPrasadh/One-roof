@@ -265,45 +265,41 @@
   display: flex;
   align-items: center;
   border: 0;
-  border-radius: 14px;
+  border-radius: 999px;
   padding: 3px;
   color: var(--br);
   font-weight: 700;
   background: var(--brt);
 }
 
+/* both buttons are filled circles: minus soft (card colour), plus solid brand; no outlines, no square boxes */
 .stp button {
   border: 0;
   outline: 0;
-  background: none;
   width: 36px;
   height: 36px;
+  flex: none;
   padding: 0;
-  border-radius: 11px;
-  color: inherit;
+  border-radius: 50%;
+  background: var(--sf);
+  color: var(--br);
   display: grid;
   place-items: center;
   transition: transform .12s;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* plus is a solid brand tile, minus stays soft: a filled look, no outlines */
 .stp button:last-child {
   background: var(--br);
   color: var(--onbr);
 }
 
 .stp button:active {
-  transform: scale(.85);
+  transform: scale(.88);
 }
 
 .stp button:focus-visible {
-  background: color-mix(in srgb,var(--br) 20%,transparent);
-}
-
-.stp button:last-child:focus-visible {
-  background: var(--br);
-  filter: brightness(.88);
+  filter: brightness(.9);
 }
 
 .stp b {
@@ -316,17 +312,19 @@
   width: 100%;
   height: 42px;
   justify-content: space-between;
-  border-radius: 12px;
 }
 
-.pc .stp button {
-  width: 50px;
-  height: 100%;
+.pc .stp b {
+  flex: 1;
 }
 
 .stp.sm button {
   width: 30px;
-  height: 32px;
+  height: 30px;
+}
+
+.stp.sm b {
+  min-width: 40px;
 }
 
 .stp.big {
@@ -335,8 +333,8 @@
 }
 
 .stp.big button {
-  width: 50px;
-  height: 100%;
+  width: 42px;
+  height: 42px;
 }
 
 .stp.big b {
