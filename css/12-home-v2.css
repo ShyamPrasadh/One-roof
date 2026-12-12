@@ -235,6 +235,20 @@
   max-width: none;
 }
 
+/* Services tile: carpenter cut-out on the dark card (no multiply, it would darken the photo) */
+.ct.svc b,
+.ct.svc>span {
+  max-width: 56%;
+}
+
+.ct.svc img {
+  right: 8px;
+  bottom: -14px;
+  width: auto;
+  height: 106%;
+  mix-blend-mode: normal;
+}
+
 .rail {
   display: flex;
   gap: 12px;

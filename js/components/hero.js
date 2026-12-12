@@ -12,7 +12,7 @@ export function heroCarousel(){
   const s1=`<a class="slide sl1 gw" href="#cat-0"><div class="stx"><h2>${t('h1t')}</h2><p>${t('h1s')}</p></div><span class="cta">${t('h1c')} ${icon('chev',16,2.4)}</span><div class="stk" aria-hidden="true">${im.map(x=>`<span><img src="${x}" alt=""></span>`).join('')}</div></a>`;
   const s2=`<a class="slide sl2 gd" href="#services"><div class="stx"><h2>${t('h2t')}</h2><p>${t('h2s')}</p></div><span class="cta">${t('h2c')} ${icon('chev',16,2.4)}</span><div class="ring" aria-hidden="true">${W.map(s=>`<b>${icon(s.ic,24,1.8)}</b>`).join('')}</div></a>`;
   const s3=`<a class="slide sl3 gw" href="#services" data-act="requestVisit" data-prevent="1"><div class="stx"><h2>${t('h3t')}</h2><p>${t('h3s')}</p></div><span class="cta">${t('h3c')} ${icon('chev',16,2.4)}</span><span class="bigi" aria-hidden="true">${icon('pin',56,1.5)}</span></a>`;
-  return `<div class="car rv" style="--d:1" id="car" onscroll="dots()" onpointerdown="hold()" ontouchstart="hold()">${s1}${s2}${s3}</div><div class="prog" id="dots" aria-hidden="true"><i class="on"><u></u></i><i><u></u></i><i><u></u></i></div>`
+  return `<div class="car rv" style="--d:1" id="car">${s1}${s2}${s3}</div><div class="prog" id="dots" aria-hidden="true"><i class="on"><u></u></i><i><u></u></i><i><u></u></i></div>`
 }
 
 export function updateCarouselDots(){
@@ -34,6 +34,14 @@ function holdCarousel(){ui.carouselHeldAt=Date.now()}
 
 export function startCarouselAutoplay(){
   clearInterval(ui.carouselTimer);
+  const car=$('#car');
+  if(car&&!car.dataset.bound){
+    // the carousel is re-created on every render, so its listeners are attached here (scroll does not bubble)
+    car.dataset.bound='1';
+    car.addEventListener('scroll',updateCarouselDots,{passive:true});
+    car.addEventListener('pointerdown',holdCarousel);
+    car.addEventListener('touchstart',holdCarousel,{passive:true})
+  }
   if(!$('#car')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   ui.carouselTimer=setInterval(()=>{
     const c=$('#car');
