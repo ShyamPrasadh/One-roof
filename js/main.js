@@ -29,8 +29,16 @@ async function boot() {
   $('#app').addEventListener('scroll', syncServiceTabs, { passive: true });
 
   // Navigation: the hash is the route
+  let lastRoute = location.hash.slice(1) || 'home';
   addEventListener('hashchange', () => {
     ui.rateDraft = null;
+    // the search box is shared by both tabs: switching tab starts it fresh
+    const route = location.hash.slice(1) || 'home';
+    if ((route == 'services') != (lastRoute == 'services') && ui.search) {
+      ui.search = '';
+      $('#q').value = '';
+    }
+    lastRoute = route;
     if ($('#md').classList.contains('show')) closeSheet();
     ui.entering = 1;
     renderApp();

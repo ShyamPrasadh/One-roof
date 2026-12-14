@@ -3,6 +3,8 @@
  */
 export const en = {
   search_ph: "Search cement, plaster, tools",
+  search_ph_svc: "Search workers, equipment",
+  no_svc: "No services match.",
   materials: "Materials",
   services: "Services",
   h1t: "Everything to build, under one roof.",

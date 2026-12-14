@@ -209,22 +209,26 @@ main {
   overflow: hidden;
 }
 
+/* she stands on the Request button: the card padding (20px) + the button height (50px) is where the button's top edge is */
 .vill {
   position: absolute;
-  right: 6px;
-  top: 6px;
+  right: 18px;
+  bottom: 67px;
   width: 134px;
   opacity: 1;
   pointer-events: none;
 }
 
-/* photo cut-out: fades into the green at the waist instead of ending in a hard edge */
+/* photo cut-out: the waist is hidden behind the button, so no fade is needed */
 .vill img {
   display: block;
   width: 100%;
   height: auto;
-  -webkit-mask-image: linear-gradient(#000 68%,transparent);
-  mask-image: linear-gradient(#000 68%,transparent);
+}
+
+#sv .vcard .b {
+  position: relative;
+  z-index: 1;
 }
 
 #sv .vcard h2,

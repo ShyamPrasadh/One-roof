@@ -44,7 +44,7 @@ export function renderApp(){
   b.toggle('adm',a);
   b.toggle('cv',h=='cart');
   b.toggle('catp',cp);
-  b.toggle('nos',['cart','orders','bookings','profile','services'].includes(h));
+  b.toggle('nos',['cart','orders','bookings','profile'].includes(h));
   b.toggle('ta',state.lang=='ta');
   document.documentElement.lang=state.lang;
   const view=()=>{
@@ -81,6 +81,7 @@ function renderChrome(h,a,cp){
   ui.lastCartCount=n;
   $('#av').innerHTML=state.user.name?escapeHtml(state.user.name[0].toUpperCase()):icon('user',20);
   $('#lgb').innerHTML=icon('globe',16,2)+t('lang_btn');
-  $('#q').placeholder=t('search_ph');
-  $('#q').setAttribute('aria-label',t('search_ph'))
+  const ph=t(h=='services'?'search_ph_svc':'search_ph');
+  $('#q').placeholder=ph;
+  $('#q').setAttribute('aria-label',ph)
 }

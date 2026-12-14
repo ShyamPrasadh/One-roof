@@ -106,6 +106,8 @@ export function matchLanguageLayout(root,enHTML){
   ta.forEach((x,i)=>{
     const e=en[i];
     if(!x||!e||Math.abs(x.h-e.h)<.4)return;
+    // slide headings may grow in Tamil (taller letters) instead of being squeezed onto the line below
+    if(x.h>e.h&&P[i][0].matches('.slide h2'))return;
     const v=(x.bb?e.h:e.h-x.pv).toFixed(1)+'px',st=P[i][0].style;
     mk(P[i][0]);
     if(x.vis)st.height=v;else if(x.h<e.h)st.minHeight=v
